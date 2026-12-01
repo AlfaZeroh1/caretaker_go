@@ -7,7 +7,7 @@ $title = $t['subject']; $subtitle = e($t['number']) . ' · ' . ucfirst($t['categ
 <div class="max-w-3xl space-y-4">
   <?php foreach ($msgs as $m): $mine = $m['author_type'] === 'user'; ?>
     <div class="flex <?= $mine ? 'justify-end' : '' ?>"><div class="max-w-[85%] rounded-lg p-4 <?= $mine ? 'bg-accent text-accentink' : 'ny-panel' ?>">
-      <p class="text-xs font-bold <?= $mine ? 'opacity-80' : 'text-accent' ?>"><?= $mine ? e($m['uname'] ?? 'You') : '<i class="fa-solid fa-headset"></i> ' . e(($m['aname'] ?? 'Support') . ' · Nyatta Ploti') ?> · <?= time_ago($m['created_at']) ?></p>
+      <p class="text-xs font-bold <?= $mine ? 'opacity-80' : 'text-accent' ?>"><?= $mine ? e($m['uname'] ?? 'You') : '<i class="fa-solid fa-headset"></i> ' . e(($m['aname'] ?? 'Support') . ' · Caretaker Go') ?> · <?= time_ago($m['created_at']) ?></p>
       <p class="text-sm mt-1 whitespace-pre-line"><?= e($m['body']) ?></p><?php if ($m['attachment_path']): ?><a class="text-xs underline mt-1 inline-block" target="_blank" href="<?= e(file_url($m['attachment_path'])) ?>"><i class="fa-solid fa-paperclip"></i> Attachment</a><?php endif; ?></div></div>
   <?php endforeach; ?>
   <?php if ($t['status'] !== 'closed'): ?>

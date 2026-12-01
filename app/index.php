@@ -8,7 +8,7 @@ require NY_ROOT . '/app/nav.php';
 if (!empty($_GET['impersonate']) && consume_impersonation((string)$_GET['impersonate'])) redirect(page('home'));
 $me = require_user();
 $acc = trial_check(account());
-if ($acc['status'] === 'suspended' && !impersonating()) { $title = 'Account paused'; $content = '<div class="ny-panel max-w-lg mx-auto mt-10">' . ui_empty('fa-pause', 'This account is paused', $acc['suspended_reason'] ?: 'Please contact Nyatta Ploti support.', '<a class="ny-btn-ghost" href="' . e(url('logout.php')) . '">Sign out</a>') . '</div>'; $layout = 'bare'; $route = ''; $meta = null; include NY_ROOT . '/layout/app_shell.php'; exit; }
+if ($acc['status'] === 'suspended' && !impersonating()) { $title = 'Account paused'; $content = '<div class="ny-panel max-w-lg mx-auto mt-10">' . ui_empty('fa-pause', 'This account is paused', $acc['suspended_reason'] ?: 'Please contact Caretaker Go support.', '<a class="ny-btn-ghost" href="' . e(url('logout.php')) . '">Sign out</a>') . '</div>'; $layout = 'bare'; $route = ''; $meta = null; include NY_ROOT . '/layout/app_shell.php'; exit; }
 q("UPDATE acc_accounts SET last_active_at = NOW() WHERE id = ? AND (last_active_at IS NULL OR last_active_at < DATE_SUB(NOW(), INTERVAL 5 MINUTE))", [$acc['id']]);
 
 $route = preg_replace('/[^a-z0-9-]/', '', (string)($_GET['r'] ?? 'home')) ?: 'home';

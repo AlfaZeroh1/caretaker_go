@@ -13,8 +13,8 @@ const AZ_DEFAULTS = [
     'premium_max_users'   => ['8', 'Premium plan: team members allowed', 'limits'],
     'azania_paybill'      => ['4123999', 'Paybill accounts pay their Premium invoices to', 'payments'],
     'azania_mpesa_live'   => ['0', 'Take real M-Pesa payments for subscriptions (0 = test mode)', 'payments'],
-    'company_name'        => ['Nyatta Ploti', 'Name on Premium invoices', 'company'],
-    'support_email'       => ['support@nyattaploti.co.ke', 'Support email shown to accounts', 'company'],
+    'company_name'        => ['Caretaker Go', 'Name on Premium invoices', 'company'],
+    'support_email'       => ['support@caretakergo.co.ke', 'Support email shown to accounts', 'company'],
     'support_phone'       => ['+254 700 000 777', 'Support phone shown to accounts', 'company'],
     'signup_open'         => ['1', 'Allow new accounts to sign up', 'plan'],
 ];

@@ -35,5 +35,5 @@ ob_start(); ?>
     <button onclick="print()" class="ny-btn-accent !py-1.5 text-xs print:hidden"><i class="fa-solid fa-print"></i>Print</button>
   </div>
 </div>
-<p class="text-center text-[11px] text-muted mt-4 print:hidden">Powered by Nyatta Ploti</p></div>
+<p class="text-center text-[11px] text-muted mt-4 print:hidden">Powered by Caretaker Go</p></div>
 <?php $content = ob_get_clean(); include NY_ROOT . '/layout/site.php';

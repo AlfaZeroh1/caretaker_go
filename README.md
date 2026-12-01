@@ -1,4 +1,9 @@
-# Nyatta Ploti
+# Caretaker Go
+
+<img src="assets/img/logo-wordmark-light.png" alt="Caretaker Go — a property management software" width="420">
+
+**A property management software by Battle Cloud.** (Formerly *Nyatta Ploti*.)
+
 
 Freemium rent management for family-owned rental blocks (one owner, a family member, a caretaker).
 Free for one building, forever. Premium is **KSh 100 per let house per month**: only houses with a tenant that month are billed. You can change the price in Azania.
@@ -55,7 +60,7 @@ New accounts get a **14-day Premium trial**. Change the length in Azania → Pri
 ```bash
 sudo apt install apache2 mysql-server php php-mysql php-mbstring php-curl php-intl php-xml libapache2-mod-php
 sudo a2enmod rewrite headers && sudo systemctl restart apache2
-cd /var/www && sudo unzip nyatta-ploti.zip && sudo chown -R www-data:www-data nyatta-ploti/uploads nyatta-ploti/storage
+cd /var/www && sudo unzip caretaker-go.zip && sudo chown -R www-data:www-data caretaker-go/uploads caretaker-go/storage
 ```
 
 1. Set `AllowOverride All` for the folder in your vhost so the bundled `.htaccess` files can block `config/`, `core/`, `database/`, `uploads/` and similar folders.
@@ -69,10 +74,10 @@ cd /var/www && sudo unzip nyatta-ploti.zip && sudo chown -R www-data:www-data ny
    - `php database/install.php --no-demo --admin-email=you@yourdomain --admin-pass='StrongPass!'`
    - Or leave out `--no-demo` to load three demo accounts.
 4. Cron, daily at 06:10:
-   `10 6 * * * php /var/www/nyatta-ploti/cron.php >> /var/www/nyatta-ploti/storage/logs/cron.log 2>&1`
+   `10 6 * * * php /var/www/caretaker-go/cron.php >> /var/www/caretaker-go/storage/logs/cron.log 2>&1`
 5. HTTPS: `sudo certbot --apache`.
 
-It works at the domain root or in a sub-folder (e.g. `/nyatta-ploti`). Routing doesn't need Apache rewrites; `.htaccess` is only used for security. To move to Nginx, Caddy or a container later, deny the same folders listed in `.htaccess` and point PHP-FPM at the folder.
+It works at the domain root or in a sub-folder (e.g. `/caretaker-go`). Routing doesn't need Apache rewrites; `.htaccess` is only used for security. To move to Nginx, Caddy or a container later, deny the same folders listed in `.htaccess` and point PHP-FPM at the folder.
 
 ## Going live with SMS and M-Pesa
 
@@ -95,8 +100,8 @@ It works at the domain root or in a sub-folder (e.g. `/nyatta-ploti`). Routing d
 
 | | Login | Password |
 |---|---|---|
-| Azania owner | owner@nyattaploti.co.ke | Azania@2026 |
-| Azania support | support@nyattaploti.co.ke | Azania@2026 |
+| Azania owner | owner@caretakergo.co.ke | Azania@2026 |
+| Azania support | support@caretakergo.co.ke | Azania@2026 |
 | Premium landlord (Mama Njeri Apartments) | njeri@demo.co.ke | Karibu@2026 |
 | Caretaker (same account) | peter@demo.co.ke | Karibu@2026 |
 | Free landlord (Kamau Flats) | kamau@demo.co.ke | Karibu@2026 |
@@ -110,3 +115,16 @@ Change or remove all of these before real customers sign up (`--fresh --no-demo`
 
 PHP 8.1+, MySQL 8 / MariaDB 10.6+, Tailwind (CDN), jQuery, Chart.js, Font Awesome.
 There is no build step and no Composer.
+
+## Brand (Battle Cloud)
+
+| Token | Colour | Used for |
+|---|---|---|
+| Battle blue | `#0D98FF` | Primary accent, buttons, active nav, links (`--ny-accent`) |
+| Signal orange | `#FF7606` | Secondary accent, Premium, the signal dot (`--ny-accent2`) |
+| Deep black | `#000000` | Navigation, hero and dark surfaces (`--ny-nav`) |
+
+- Fonts: **Exo 2** (headings), **Montserrat** (body), **Orbitron** (wordmark).
+- Logos live in `assets/img/`: `logo-mark.png`, `logo-wordmark-dark.png` (for dark backgrounds), `logo-wordmark-light.png` (for light backgrounds), `banner.webp`, plus favicon and PWA icons.
+- Styles: `assets/css/caretaker.css`; scripts: `assets/js/caretaker.js`.
+- Upgrading a database that was installed as Nyatta Ploti: run `database/rebrand_caretaker_go.sql` once.

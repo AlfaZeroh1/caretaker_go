@@ -1,8 +1,8 @@
 <?php
-/** Nyatta Ploti configuration. Copy to config.php and fill in. */
+/** Caretaker Go configuration. Copy to config.php and fill in. */
 return [
     'app' => [
-        'name'      => 'Nyatta Ploti',
+        'name'      => 'Caretaker Go',
         'url'       => 'https://bisoftlive.duckdns.org/nyatta-ploti',   // full public URL, no trailing slash (links in emails/SMS)
         'base_path' => '/nyatta-ploti',                              // null = auto-detect sub-folder; or e.g. '/nyatta-ploti'
         'env'       => 'production',                           // local | production
@@ -14,5 +14,5 @@ return [
     'cron_token' => '1216cec3c1f1f3bb414dc26d2402f6edec34768e1d2307e2d41609f2e52aecc2',
     // Optional real gateways. Leave empty to keep SMS/email simulated (logged in Azania → Messages).
     'sms'  => ['provider' => '', 'username' => '', 'api_key' => '', 'sender_id' => ''],      // e.g. africastalking
-    'mail' => ['from' => 'no-reply@example.com', 'from_name' => 'Nyatta Ploti'],
+    'mail' => ['from' => 'no-reply@example.com', 'from_name' => 'Caretaker Go'],
 ];

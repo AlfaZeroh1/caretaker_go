@@ -6,7 +6,7 @@ require NY_ROOT . '/layout/ui.php';
 header('X-Content-Type-Options: nosniff');
 $me = require_user();
 $acc = trial_check(account());
-if ($acc['status'] === 'suspended' && !impersonating()) json_fail('This account is paused. Contact Nyatta Ploti support.', 403);
+if ($acc['status'] === 'suspended' && !impersonating()) json_fail('This account is paused. Contact Caretaker Go support.', 403);
 $r = (string)($_GET['r'] ?? '');
 $actions = [];
 foreach (glob(NY_ROOT . '/app/actions/*.php') as $f) $actions += require $f;

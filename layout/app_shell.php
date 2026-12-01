@@ -17,20 +17,20 @@ $sections = ['main' => null, 'more' => 'Grow with Premium', 'setup' => 'Your acc
   <meta name="theme-color" content="<?= e($acc['color_nav']) ?>">
   <link rel="icon" href="<?= $acc['logo_path'] ? e(file_url($acc['logo_path'])) : asset('img/favicon.png') ?>">
   <script>(function(){var p=<?= json_encode($me['theme']) ?>;try{p=p!=='system'?p:(localStorage.getItem('ny-theme')||'system')}catch(e){}document.documentElement.classList.toggle('dark',p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script src="https://cdn.tailwindcss.com/3.4.16"></script>
-  <script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Figtree','system-ui','sans-serif'],display:['"Bricolage Grotesque"','Figtree','sans-serif']},colors:['canvas','surface','surface2','ink','inksoft','muted','line','accent','accentink','nav','navink'].reduce(function(o,k){o[k]='rgb(var(--ny-'+k+') / <alpha-value>)';return o},{}),boxShadow:{lift:'0 22px 44px -22px rgb(17 17 17 / .45)'}}}};</script>
-  <link rel="stylesheet" href="<?= asset('css/ploti.css') ?>">
+  <script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Montserrat','system-ui','sans-serif'],display:['"Exo 2"','Montserrat','sans-serif'],brand:['Orbitron','"Exo 2"','sans-serif']},colors:['canvas','surface','surface2','ink','inksoft','muted','line','accent','accent2','accentink','nav','navink'].reduce(function(o,k){o[k]='rgb(var(--ny-'+k+') / <alpha-value>)';return o},{}),boxShadow:{lift:'0 22px 44px -22px rgb(17 17 17 / .45)'}}}};</script>
+  <link rel="stylesheet" href="<?= asset('css/caretaker.css') ?>">
   <?= brand_css($acc) ?>
 </head>
 <body class="h-full bg-canvas text-ink font-sans antialiased">
-<?php if (impersonating()): ?><div class="bg-[#F5C542] text-[#3a2a00] text-sm font-bold text-center py-1.5 px-3 relative z-50"><i class="fa-solid fa-user-secret mr-1"></i>Azania is viewing this account as <?= e($me['name']) ?> · <a class="underline" href="<?= e(url('logout.php')) ?>">Leave</a></div><?php endif; ?>
+<?php if (impersonating()): ?><div class="ct-premium-btn text-sm font-bold text-center py-1.5 px-3 relative z-50"><i class="fa-solid fa-user-secret mr-1"></i>Azania is viewing this account as <?= e($me['name']) ?> · <a class="underline" href="<?= e(url('logout.php')) ?>">Leave</a></div><?php endif; ?>
 <div class="flex min-h-full">
   <aside class="pl-side" aria-label="Main">
     <div class="pl-side-head flex items-center gap-3">
       <?= account_logo($acc, 'h-11 w-11') ?>
-      <div class="min-w-0"><p class="font-display font-extrabold text-[1.05rem] leading-tight truncate"><?= e($acc['name']) ?></p><p class="text-[11px] opacity-60 truncate"><?= e($acc['slogan'] ?: 'Powered by Nyatta Ploti') ?></p></div>
+      <div class="min-w-0"><p class="font-display font-extrabold text-[1.05rem] leading-tight truncate"><?= e($acc['name']) ?></p><p class="text-[11px] opacity-60 truncate"><?= e($acc['slogan'] ?: 'Powered by Caretaker Go') ?></p></div>
     </div>
     <nav class="flex-1 overflow-y-auto no-scrollbar py-3">
       <?php foreach ($sections as $sec => $secLabel): ?>
@@ -47,9 +47,10 @@ $sections = ['main' => null, 'more' => 'Grow with Premium', 'setup' => 'Your acc
       <?php else: ?>
         <p class="text-xs font-bold">Free plan</p>
         <p class="text-[11px] opacity-70 mt-1">Unlock M-Pesa matching, SMS, water billing and more for <?= money(az_price(), true) ?> per let house.</p>
-        <button type="button" class="mt-2.5 w-full rounded-md bg-[#F5C542] text-[#3a2a00] text-sm font-extrabold py-2" data-modal-open="#m-upgrade"><i class="fa-solid fa-crown mr-1"></i>Go Premium</button>
+        <button type="button" class="mt-2.5 w-full rounded-md ct-premium-btn text-sm font-extrabold py-2" data-modal-open="#m-upgrade"><i class="fa-solid fa-crown mr-1"></i>Go Premium</button>
       <?php endif; ?>
     </div>
+    <a href="<?= e(url('')) ?>" class="flex items-center justify-center gap-2 pb-4 -mt-1 text-[10px] uppercase tracking-[.18em] opacity-50 hover:opacity-90"><img src="<?= asset('img/logo-mark.png') ?>" class="h-4 w-4" alt="">Powered by <span class="font-brand font-bold text-accent">Caretaker Go</span></a>
   </aside>
   <div id="sb-overlay" class="fixed inset-0 z-30 bg-black/55 hidden lg:hidden" data-sb-close></div>
 
@@ -88,7 +89,7 @@ $sections = ['main' => null, 'more' => 'Grow with Premium', 'setup' => 'Your acc
       </div>
     </header>
     <main class="flex-1 px-3 sm:px-7 py-5 sm:py-7 pb-24 lg:pb-8 max-w-[1400px] w-full mx-auto">
-      <?php foreach ($ann as $a): $tone = ['info' => 'bg-surface border-line', 'success' => 'bg-emerald-50 border-emerald-300 dark:bg-emerald-950/40', 'warning' => 'bg-amber-50 border-amber-300 dark:bg-amber-950/40', 'promo' => 'bg-[#FFF8E1] border-[#F5C542] dark:bg-[#2b2408]'][$a['tone']]; ?>
+      <?php foreach ($ann as $a): $tone = ['info' => 'bg-surface border-line', 'success' => 'bg-emerald-50 border-emerald-300 dark:bg-emerald-950/40', 'warning' => 'bg-amber-50 border-amber-300 dark:bg-amber-950/40', 'promo' => 'bg-[#FFF1E6] border-[#FF7606] dark:bg-[#2E1704]'][$a['tone']]; ?>
         <div class="pl-banner border <?= $tone ?> mb-4"><i class="fa-solid <?= $a['tone'] === 'promo' ? 'fa-gift' : 'fa-bullhorn' ?> text-accent"></i><div class="flex-1 min-w-0"><b><?= e($a['title']) ?></b> <span class="text-muted"><?= e((string)$a['body']) ?></span><?php if ($a['link_url']): ?> <a href="<?= e($a['link_url']) ?>" class="font-bold text-accent underline">Learn more</a><?php endif; ?></div>
           <button class="ny-icon-btn !h-8 !w-8" data-action="<?= e(url('app/api.php', ['r' => 'dismiss-announcement'])) ?>" data-payload='{"id":<?= (int)$a['id'] ?>}' aria-label="Dismiss"><i class="fa-solid fa-xmark text-xs"></i></button></div>
       <?php endforeach; ?>
@@ -121,7 +122,7 @@ $sections = ['main' => null, 'more' => 'Grow with Premium', 'setup' => 'Your acc
   <div class="ny-modal-card max-w-2xl !mt-[4vh]">
     <div class="pl-sheet-hero px-6 pt-6 pb-7 relative">
       <button type="button" class="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-md bg-black/30 text-white" data-modal-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-      <p class="text-xs font-extrabold uppercase tracking-[.2em] text-white/80"><i class="fa-solid fa-crown text-[#F5C542]"></i> Nyatta Ploti Premium</p>
+      <p class="text-xs font-extrabold uppercase tracking-[.2em] text-white/80"><i class="fa-solid fa-crown text-accent2"></i> <span class="font-brand">Caretaker Go</span> Premium</p>
       <h3 class="font-display text-2xl sm:text-3xl font-extrabold mt-2" data-up-title>Run the whole building from your phone</h3>
       <p class="text-white/85 mt-1 text-sm" data-up-pitch>Everything Free does, plus the tools that save you the chasing.</p>
     </div>
@@ -147,7 +148,7 @@ $sections = ['main' => null, 'more' => 'Grow with Premium', 'setup' => 'Your acc
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.8/sweetalert2.all.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="<?= asset('js/ploti.js') ?>"></script>
+<script src="<?= asset('js/caretaker.js') ?>"></script>
 <?= $GLOBALS['page_scripts'] ?? '' ?>
 </body>
 </html>

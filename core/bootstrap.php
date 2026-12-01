@@ -1,6 +1,6 @@
 <?php
 /**
- * Nyatta Ploti core. Define NY_APP before requiring:
+ * Caretaker Go core. Define NY_APP before requiring:
  *   'app' (public site + account app) · 'tenant' (tenant portal) · 'azania' (platform console) · 'cli'
  */
 declare(strict_types=1);
@@ -20,7 +20,7 @@ ini_set('display_errors', config('app.env') === 'production' ? '0' : '1');
 error_reporting(E_ALL);
 
 if (PHP_SAPI !== 'cli' && session_status() !== PHP_SESSION_ACTIVE) {
-    session_name(['tenant' => 'ploti_tenant', 'azania' => 'ploti_azania'][NY_APP] ?? 'ploti_app');
+    session_name(['tenant' => 'ctgo_tenant', 'azania' => 'ctgo_azania'][NY_APP] ?? 'ctgo_app');
     session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax',
         'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off']);
     session_start();

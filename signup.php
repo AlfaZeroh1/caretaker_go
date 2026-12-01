@@ -29,8 +29,8 @@ if (is_post()) {
             return [$aid, $uid];
         });
         audit('signup', 'New account: ' . $old['name'] . ($trialDays ? " (Premium trial $trialDays days)" : ''), $aid);
-        notify_account($aid, 'Karibu to Nyatta Ploti!', $trialDays ? "You have Premium free for $trialDays days. Set up your building and move tenants in." : 'Set up your building and move your tenants in.', 'fa-hand-sparkles', page('setup'));
-        send_email($aid, $old['email'], 'Karibu to Nyatta Ploti', '<p>Hi ' . e(strtok($old['owner'], ' ')) . ',</p><p>Your account <b>' . e($old['name']) . '</b> is ready. Your account code is <b>' . e(account($aid)['code']) . '</b> — tenants use it to find your portal.</p><p><a href="' . e(abs_url('app/')) . '">Open your dashboard</a></p>', 'welcome');
+        notify_account($aid, 'Karibu to Caretaker Go!', $trialDays ? "You have Premium free for $trialDays days. Set up your building and move tenants in." : 'Set up your building and move your tenants in.', 'fa-hand-sparkles', page('setup'));
+        send_email($aid, $old['email'], 'Karibu to Caretaker Go', '<p>Hi ' . e(strtok($old['owner'], ' ')) . ',</p><p>Your account <b>' . e($old['name']) . '</b> is ready. Your account code is <b>' . e(account($aid)['code']) . '</b> — tenants use it to find your portal.</p><p><a href="' . e(abs_url('app/')) . '">Open your dashboard</a></p>', 'welcome');
         user_login($old['email'], $pw);
         redirect(page('setup'));
     }
@@ -48,8 +48,8 @@ ob_start(); ?>
   <label class="block"><span class="ny-label">Town <span class="font-normal text-muted">(optional)</span></span><input name="town" class="ny-input" value="<?= e($old['town']) ?>" placeholder="e.g. Ruiru"></label>
   <label class="block"><span class="ny-label">Email</span><input name="email" type="email" class="ny-input" value="<?= e($old['email']) ?>" required autocomplete="email"></label>
   <label class="block"><span class="ny-label">Password</span><input name="password" type="password" class="ny-input" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
-  <label class="flex items-start gap-2 text-sm"><input type="checkbox" name="terms" value="1" class="mt-1 accent-[#C8102E]"><span>I agree to the terms of use and to Nyatta Ploti storing my tenants' details to run my account.</span></label>
-  <button class="ny-btn w-full bg-[#C8102E] text-white !py-3">Create my account<i class="fa-solid fa-arrow-right"></i></button>
+  <label class="flex items-start gap-2 text-sm"><input type="checkbox" name="terms" value="1" class="mt-1 accent-[#0D98FF]"><span>I agree to the terms of use and to Caretaker Go storing my tenants' details to run my account.</span></label>
+  <button class="ny-btn w-full bg-accent text-white !py-3">Create my account<i class="fa-solid fa-arrow-right"></i></button>
   <p class="text-sm text-center text-muted">Already have an account? <a href="<?= e(url('login.php')) ?>" class="font-bold text-ink underline">Sign in</a></p>
 </form>
 <?php auth_page('Create your free account', ob_get_clean());

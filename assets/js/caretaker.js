@@ -1,5 +1,5 @@
 /* =====================================================================
-   Nyatta Ploti — global behaviours (jQuery)
+   Caretaker Go — global behaviours (jQuery)
    ===================================================================== */
 window.NY = window.PL = (function ($) {
   'use strict';
@@ -169,7 +169,7 @@ window.NY = window.PL = (function ($) {
 
   /* ---------- tiny chart helper ---------- */
   function chart(id, cfg) { const el = document.getElementById(id); if (!el || !window.Chart) return null; const dark = document.documentElement.classList.contains('dark');
-    Chart.defaults.color = dark ? '#A39C96' : '#706963'; Chart.defaults.borderColor = dark ? 'rgba(163,156,150,.15)' : 'rgba(112,105,99,.15)'; Chart.defaults.font.family = 'Figtree, sans-serif';
+    Chart.defaults.color = dark ? '#8B97A8' : '#647080'; Chart.defaults.borderColor = dark ? 'rgba(139,151,168,.15)' : 'rgba(100,112,128,.15)'; Chart.defaults.font.family = 'Montserrat, sans-serif';
     return new Chart(el, cfg); }
 
   return { url, apiUrl, api, toast, confirm, money, num, esc, showErrors, btnLoading, openModal, closeModal, fillForm, initPickers, chart, upgrade };

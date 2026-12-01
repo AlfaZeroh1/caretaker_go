@@ -1,5 +1,5 @@
 -- =====================================================================
---  NYATTA PLOTI — multi-account SaaS for family-owned rental blocks
+--  CARETAKER GO — multi-account SaaS for family-owned rental blocks
 --  One database; every account-owned row carries account_id.
 --    az_   Azania (platform owner): admins, settings, plan invoices, tickets, announcements, audit
 --    acc_  Accounts (landlord businesses), their users, branding, sequences, notifications
@@ -70,10 +70,10 @@ CREATE TABLE acc_accounts (
   name VARCHAR(120) NOT NULL,                       -- e.g. "Kamau Flats"
   slogan VARCHAR(160) NULL,
   logo_path VARCHAR(255) NULL,
-  palette VARCHAR(30) NOT NULL DEFAULT 'shuka',
-  color_primary CHAR(7) NOT NULL DEFAULT '#C8102E',
-  color_nav CHAR(7) NOT NULL DEFAULT '#111111',
-  color_soft CHAR(7) NOT NULL DEFAULT '#FAF8F5',
+  palette VARCHAR(30) NOT NULL DEFAULT 'battle',
+  color_primary CHAR(7) NOT NULL DEFAULT '#0D98FF',
+  color_nav CHAR(7) NOT NULL DEFAULT '#000000',
+  color_soft CHAR(7) NOT NULL DEFAULT '#F4F7FB',
   phone VARCHAR(30) NULL,
   email VARCHAR(160) NULL,
   town VARCHAR(80) NULL,

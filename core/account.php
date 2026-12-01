@@ -20,13 +20,16 @@ function as_account(int $id, callable $fn) { $prev = $GLOBALS['__cli_account'] ?
     try { return $fn(); } finally { $GLOBALS['__cli_account'] = $prev; $GLOBALS['__az_account'] = $prevAz; } }
 
 function account_code_generate(string $name): string {
-    $base = strtoupper(substr(preg_replace('/[^A-Za-z]/', '', $name) ?: 'PLOT', 0, 4));
+    $base = strtoupper(substr(preg_replace('/[^A-Za-z]/', '', $name) ?: 'HOME', 0, 4));
     do { $c = str_pad($base, 4, 'X') . random_int(10, 99); } while (val("SELECT 1 FROM acc_accounts WHERE code = ?", [$c]));
     return $c;
 }
 
 /* ---------------- branding ---------------- */
+/** First entry is the Caretaker Go (Battle Cloud) default. Older keys stay so existing accounts keep working. */
 const PALETTES = [
+    'battle'    => ['Battle Cloud', '#0D98FF', '#000000', '#F4F7FB'],
+    'signal'    => ['Signal orange', '#FF7606', '#000000', '#FFF8F2'],
     'shuka'     => ['Shuka',     '#C8102E', '#111111', '#FAF8F5'],
     'savanna'   => ['Savanna',   '#C2741A', '#2B2118', '#FBF6EE'],
     'lake'      => ['Lake Naivasha', '#0E7490', '#0B2530', '#F1F7F9'],
@@ -46,14 +49,14 @@ function lighten(string $hex, float $amt): string { [$r, $g, $b] = hex_rgb($hex)
 
 /** <style> that makes the whole app wear the account's colours. */
 function brand_css(?array $acc): string {
-    $p = $acc['color_primary'] ?? '#C8102E'; $n = $acc['color_nav'] ?? '#111111'; $s = $acc['color_soft'] ?? '#FAF8F5';
+    $p = $acc['color_primary'] ?? '#0D98FF'; $n = $acc['color_nav'] ?? '#000000'; $s = $acc['color_soft'] ?? '#F4F7FB';
     $pd = lighten($p, .18);
     return '<style>:root{--ny-accent:' . rgb_str($p) . ';--ny-accentink:' . rgb_str(ink_for($p)) . ';--ny-nav:' . rgb_str($n) . ';--ny-navink:' . rgb_str(ink_for($n)) . ';--ny-canvas:' . rgb_str($s) . ';--brand-hex:' . $p . '}'
         . '.dark{--ny-accent:' . rgb_str($pd) . ';--ny-accentink:' . rgb_str(ink_for($pd)) . '}</style>';
 }
 function account_logo(?array $acc, string $cls = 'h-9 w-9'): string {
     if (!empty($acc['logo_path'])) return '<img src="' . e(file_url($acc['logo_path'])) . '" class="' . $cls . ' object-contain rounded-md bg-white" alt="">';
-    return '<span class="' . $cls . ' grid place-items-center rounded-md bg-accent text-accentink font-display font-extrabold text-sm">' . e(initials($acc['name'] ?? 'NP')) . '</span>';
+    return '<span class="' . $cls . ' grid place-items-center rounded-md bg-accent text-accentink font-display font-extrabold text-sm">' . e(initials($acc['name'] ?? 'CG')) . '</span>';
 }
 
 /* ---------------- onboarding & counts ---------------- */
@@ -61,7 +64,7 @@ function onboarding_steps(?array $acc = null): array {
     $acc = $acc ?? account(); $id = (int)$acc['id'];
     $units = (int)val("SELECT COUNT(*) FROM ppt_units WHERE account_id = ?", [$id]);
     return [
-        ['profile', 'Make it yours', 'Name, logo, slogan and colours', !empty($acc['slogan']) || !empty($acc['logo_path']) || $acc['palette'] !== 'shuka', page('settings', ['tab' => 'brand'])],
+        ['profile', 'Make it yours', 'Name, logo, slogan and colours', !empty($acc['slogan']) || !empty($acc['logo_path']) || $acc['palette'] !== 'battle', page('settings', ['tab' => 'brand'])],
         ['property', 'Add your building', 'Name, location and floors', (bool)val("SELECT 1 FROM ppt_properties WHERE account_id = ?", [$id]), page('property')],
         ['units', 'Add the houses', 'Generate every house with its rent', $units > 0, page('units')],
         ['tenants', 'Move tenants in', 'Who lives where and what they pay', (bool)val("SELECT 1 FROM ppt_tenancies WHERE account_id = ? AND status = 'active'", [$id]), page('move-in')],

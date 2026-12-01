@@ -1,5 +1,5 @@
 <?php
-/** General helpers shared by every area of Nyatta Ploti. */
+/** General helpers shared by every area of Caretaker Go. */
 
 function e($v): string { return htmlspecialchars((string)($v ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 

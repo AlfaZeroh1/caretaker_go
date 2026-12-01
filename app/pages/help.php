@@ -1,6 +1,6 @@
 <?php
 $rows = all("SELECT t.*, (SELECT COUNT(*) FROM az_ticket_messages m WHERE m.ticket_id = t.id AND m.is_internal = 0) msgs FROM az_tickets t WHERE t.account_id = ? ORDER BY t.last_message_at DESC", [$acc['id']]);
-$title = 'Help & support'; $subtitle = 'Ask the Nyatta Ploti team anything — questions, problems, ideas' . (is_premium() ? ' · Premium accounts get priority' : '');
+$title = 'Help & support'; $subtitle = 'Ask the Caretaker Go team anything — questions, problems, ideas' . (is_premium() ? ' · Premium accounts get priority' : '');
 $actions = '<button class="ny-btn-accent" data-modal-open="#m-tk"><i class="fa-solid fa-plus"></i>New request</button>';
 ?>
 <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6 items-start">

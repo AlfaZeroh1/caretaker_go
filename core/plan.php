@@ -77,7 +77,7 @@ function plan_invoice_create(int $accountId, string $period, float $factor = 1.0
     $inv = one("SELECT * FROM az_plan_invoices WHERE id = ?", [$id]);
     notify_account($accountId, 'Premium invoice ' . $inv['number'], money($amount) . ' for ' . plural($units, 'active house') . ' · due ' . fdate($inv['due_date']), 'fa-file-invoice-dollar', page('plan'));
     if ($owner = one("SELECT * FROM acc_users WHERE account_id = ? AND role = 'owner' ORDER BY id LIMIT 1", [$accountId]))
-        send_email($accountId, $owner['email'], 'Your Nyatta Ploti invoice ' . $inv['number'], '<p>Hi ' . e($owner['name']) . ',</p><p>Your Premium invoice for ' . e(month_label($period)) . ' is <b>' . money($amount) . '</b> (' . $units . ' active houses × ' . money($price) . ').</p><p>Pay by M-Pesa paybill <b>' . e(az_setting('azania_paybill')) . '</b>, account <b>' . e(account($accountId)['code']) . '</b>, or from Plan & billing in your dashboard.</p>', 'plan_invoice');
+        send_email($accountId, $owner['email'], 'Your Caretaker Go invoice ' . $inv['number'], '<p>Hi ' . e($owner['name']) . ',</p><p>Your Premium invoice for ' . e(month_label($period)) . ' is <b>' . money($amount) . '</b> (' . $units . ' active houses × ' . money($price) . ').</p><p>Pay by M-Pesa paybill <b>' . e(az_setting('azania_paybill')) . '</b>, account <b>' . e(account($accountId)['code']) . '</b>, or from Plan & billing in your dashboard.</p>', 'plan_invoice');
     return $inv;
 }
 /** Start Premium: first (prorated) invoice; becomes active once that invoice is paid. */
@@ -103,7 +103,7 @@ function plan_payment_record(int $invoiceId, float $amount, string $method, ?str
             $upd = ['plan' => 'premium', 'plan_status' => 'active', 'trial_ends_at' => null];
             if (!$acc['premium_since'] || $acc['plan'] !== 'premium') $upd['premium_since'] = date('Y-m-d H:i:s');
             update('acc_accounts', $upd, 'id = :id', ['id' => $inv['account_id']]);
-            if ($acc['plan'] !== 'premium' || $acc['plan_status'] !== 'active') notify_account((int)$inv['account_id'], 'Premium is on 🎉', 'Every feature is unlocked. Thank you for supporting Nyatta Ploti.', 'fa-crown', page('plan'));
+            if ($acc['plan'] !== 'premium' || $acc['plan_status'] !== 'active') notify_account((int)$inv['account_id'], 'Premium is on 🎉', 'Every feature is unlocked. Thank you for supporting Caretaker Go.', 'fa-crown', page('plan'));
         }
         audit('plan_payment', 'Premium payment ' . money($amount) . ' on ' . $inv['number'] . ($test ? ' (test)' : ''), (int)$inv['account_id']);
     });

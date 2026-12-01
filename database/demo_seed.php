@@ -1,7 +1,7 @@
 <?php
 /** Demo data: three landlord accounts (Premium, Free, Trial) with real-looking months of rent. Included by install.php. */
 mt_srand(2026);
-insert('az_admins', ['name' => 'Achieng Support', 'email' => 'support@nyattaploti.co.ke', 'password_hash' => password_hash('Azania@2026', PASSWORD_DEFAULT), 'role' => 'support']);
+insert('az_admins', ['name' => 'Achieng Support', 'email' => 'support@caretakergo.co.ke', 'password_hash' => password_hash('Azania@2026', PASSWORD_DEFAULT), 'role' => 'support']);
 
 $first = ['Wanjiku', 'Otieno', 'Kamau', 'Achieng', 'Mutua', 'Njeri', 'Kiprono', 'Atieno', 'Mwangi', 'Wairimu', 'Omondi', 'Chebet', 'Karanja', 'Nyambura', 'Kibet', 'Akinyi', 'Njoroge', 'Wambui', 'Ochieng', 'Jepkosgei', 'Maina', 'Moraa', 'Kiptoo', 'Muthoni', 'Barasa', 'Nekesa', 'Gitau', 'Adhiambo', 'Rotich', 'Wangari'];
 $last = ['Mwangi', 'Odhiambo', 'Kariuki', 'Otieno', 'Mutiso', 'Kimani', 'Langat', 'Owino', 'Ndungu', 'Wekesa', 'Koech', 'Nyaga', 'Ouma', 'Chege', 'Kiplagat', 'Onyango', 'Macharia', 'Mbugua'];
@@ -77,7 +77,7 @@ $build = function (array $o) use ($mkTenant, $ym) {
 };
 
 // 1) Premium, paying, M-Pesa set up
-$a1 = $build(['name' => 'Mama Njeri Apartments', 'code' => 'MAMA42', 'slogan' => 'Homes you\'ll love coming back to', 'palette' => 'lake', 'plan' => 'premium', 'plan_status' => 'active', 'premium_since' => date('Y-m-d H:i:s', strtotime('-3 months')),
+$a1 = $build(['name' => 'Mama Njeri Apartments', 'code' => 'MAMA42', 'slogan' => 'Homes you\'ll love coming back to', 'palette' => 'battle', 'plan' => 'premium', 'plan_status' => 'active', 'premium_since' => date('Y-m-d H:i:s', strtotime('-3 months')),
     'owner' => 'Njeri Kamau', 'email' => 'njeri@demo.co.ke', 'phone' => '+254711000201', 'town' => 'Kahawa West, Nairobi', 'caretaker' => ['Peter Kioko', 'peter@demo.co.ke', '+254711000202'], 'paybill' => '522533',
     'floors' => 4, 'per' => 6, 'rent' => 12000, 'type' => 'one_bed', 'letPct' => 88, 'months' => 4, 'payRate' => 86, 'firstTenant' => ['name' => 'Wanjiku Mwangi', 'phone' => '0712345678']]);
 // 2) Free
@@ -111,4 +111,4 @@ echo "• demo accounts (password Karibu@2026):\n";
 echo "    Premium  njeri@demo.co.ke  (caretaker: peter@demo.co.ke) · tenant portal /t/login.php?a=MAMA42 → wanjiku / Tenant@2026\n";
 echo "    Free     kamau@demo.co.ke  · tenant portal ?a=KAMA17 → otieno / Tenant@2026\n";
 echo "    Trial    grace@demo.co.ke\n";
-echo "• Azania support: support@nyattaploti.co.ke / Azania@2026\n";
+echo "• Azania support: support@caretakergo.co.ke / Azania@2026\n";

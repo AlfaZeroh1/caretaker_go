@@ -21,11 +21,11 @@ return [
     'team-invite' => [function () {
         $d = validate($_POST, ['name' => 'required|max:120', 'email' => 'required|email', 'role' => 'required|in:manager,caretaker']);
         if ((int)val("SELECT COUNT(*) FROM acc_users WHERE account_id = ? AND is_active = 1", [acc_id()]) >= max_users()) { if (!is_premium()) require_feature('bigger_team'); throw new RuntimeException('You\'ve reached the team limit for your plan.'); }
-        $email = strtolower(trim($d['email'])); if (val("SELECT 1 FROM acc_users WHERE email = ?", [$email])) throw new ValidationError(['email' => 'This email already has a Nyatta Ploti login.']);
+        $email = strtolower(trim($d['email'])); if (val("SELECT 1 FROM acc_users WHERE email = ?", [$email])) throw new ValidationError(['email' => 'This email already has a Caretaker Go login.']);
         $tok = bin2hex(random_bytes(16));
         insert('acc_users', ['account_id' => acc_id(), 'name' => trim($d['name']), 'email' => $email, 'phone' => normalize_phone(input('phone')), 'role' => $d['role'], 'invite_token_hash' => hash('sha256', $tok), 'invite_expires_at' => date('Y-m-d H:i:s', strtotime('+7 days'))]);
         $link = abs_url('invite.php', ['k' => $tok]);
-        send_email(acc_id(), $email, 'Join ' . account()['name'] . ' on Nyatta Ploti', '<p>Hi ' . e($d['name']) . ',</p><p>' . e(me()['name']) . ' added you to <b>' . e(account()['name']) . '</b>. Set your password to get started:</p><p><a href="' . e($link) . '">' . e($link) . '</a></p>', 'team_invite');
+        send_email(acc_id(), $email, 'Join ' . account()['name'] . ' on Caretaker Go', '<p>Hi ' . e($d['name']) . ',</p><p>' . e(me()['name']) . ' added you to <b>' . e(account()['name']) . '</b>. Set your password to get started:</p><p><a href="' . e($link) . '">' . e($link) . '</a></p>', 'team_invite');
         audit('team_invite', 'Invited ' . $email . ' as ' . $d['role']);
         json_ok(['link' => $link], 'Invite sent to ' . $email);
     }, 'manager'],
@@ -68,7 +68,7 @@ return [
         $id = insert('az_tickets', ['number' => platform_no('ticket'), 'account_id' => acc_id(), 'opened_by' => me()['id'], 'subject' => $d['subject'], 'category' => $d['category'], 'priority' => is_premium() ? 'high' : 'normal', 'status' => 'open', 'last_message_at' => date('Y-m-d H:i:s')]);
         insert('az_ticket_messages', ['ticket_id' => $id, 'author_type' => 'user', 'author_id' => me()['id'], 'body' => $d['body'], 'attachment_path' => save_upload('attachment', 'support', ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'])]);
         audit('ticket', 'Opened support ticket: ' . $d['subject']);
-        json_ok(['redirect' => page('ticket', ['id' => $id])], 'Sent to Nyatta Ploti support');
+        json_ok(['redirect' => page('ticket', ['id' => $id])], 'Sent to Caretaker Go support');
     }],
     'ticket-reply' => [function () {
         $t = one("SELECT * FROM az_tickets WHERE id = ? AND account_id = ?", [(int)input_int('id'), acc_id()]); if (!$t) throw new RuntimeException('Not found.');

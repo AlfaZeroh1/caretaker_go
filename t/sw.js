@@ -1,5 +1,5 @@
-/* Ploti tenant portal service worker: static assets cache-first, pages network-first with an offline note. */
-const V = 'ploti-tenant-v1';
+/* Caretaker Go tenant portal service worker: static assets cache-first, pages network-first with an offline note. */
+const V = 'ctgo-tenant-v2';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

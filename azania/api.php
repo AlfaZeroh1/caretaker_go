@@ -19,13 +19,13 @@ try {
                 case 'trial':
                     $days = max(1, min(365, (int)input_int('days', 14)));
                     update('acc_accounts', ['plan' => 'premium', 'plan_status' => 'trial', 'trial_ends_at' => date('Y-m-d H:i:s', strtotime("+$days days")), 'comped_until' => null], 'id = :id', ['id' => $id]);
-                    notify_account($id, 'Premium trial: ' . $days . ' days', 'Nyatta Ploti switched on every Premium feature for you. Enjoy!', 'fa-gift', page('plan'));
+                    notify_account($id, 'Premium trial: ' . $days . ' days', 'Caretaker Go switched on every Premium feature for you. Enjoy!', 'fa-gift', page('plan'));
                     $msg = "Trial set to $days days"; break;
                 case 'comp':
                     $until = input_date('until');
                     update('acc_accounts', ['plan' => 'premium', 'plan_status' => 'comped', 'comped_until' => $until, 'trial_ends_at' => null], 'id = :id', ['id' => $id]);
                     q("UPDATE az_plan_invoices SET status = 'void', note = CONCAT(COALESCE(note,''), ' (voided: gifted)') WHERE account_id = ? AND status = 'unpaid'", [$id]);
-                    notify_account($id, 'Premium is on us 🎁', 'Nyatta Ploti gifted you Premium' . ($until ? ' until ' . fdate($until) : '') . '.', 'fa-gift', page('plan'));
+                    notify_account($id, 'Premium is on us 🎁', 'Caretaker Go gifted you Premium' . ($until ? ' until ' . fdate($until) : '') . '.', 'fa-gift', page('plan'));
                     $msg = 'Premium gifted' . ($until ? ' until ' . fdate($until) : ''); break;
                 case 'premium':
                     update('acc_accounts', ['plan' => 'free', 'plan_status' => 'active', 'trial_ends_at' => null, 'comped_until' => null], 'id = :id', ['id' => $id]);
@@ -90,7 +90,7 @@ try {
             if (!$internal) {
                 $st = in_array(input('status'), ['pending_customer', 'resolved', 'pending_azania'], true) ? input('status') : 'pending_customer';
                 update('az_tickets', ['status' => $st, 'last_message_at' => date('Y-m-d H:i:s'), 'assigned_to' => $t['assigned_to'] ?: $az['id']], 'id = :id', ['id' => $t['id']]);
-                notify_account((int)$t['account_id'], 'Nyatta Ploti support replied', $t['subject'], 'fa-life-ring', page('ticket', ['id' => $t['id']]), $t['opened_by'] ? (int)$t['opened_by'] : null);
+                notify_account((int)$t['account_id'], 'Caretaker Go support replied', $t['subject'], 'fa-life-ring', page('ticket', ['id' => $t['id']]), $t['opened_by'] ? (int)$t['opened_by'] : null);
                 if ($u = one("SELECT * FROM acc_users WHERE id = ?", [$t['opened_by']])) send_email((int)$t['account_id'], $u['email'], 'Re: ' . $t['subject'] . ' [' . $t['number'] . ']', '<p>' . nl2br(e($body)) . '</p><p><a href="' . e(abs_url('app/?r=ticket&id=' . $t['id'])) . '">Reply in your dashboard</a></p>', 'support');
             }
             json_ok([], $internal ? 'Note added' : 'Reply sent');

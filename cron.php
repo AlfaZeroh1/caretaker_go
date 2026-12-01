@@ -1,7 +1,7 @@
 <?php
 /**
  * Scheduled jobs. Run every day (e.g. 06:10) from the server's crontab:
- *   10 6 * * *  php /var/www/nyatta-ploti/cron.php >> /var/www/nyatta-ploti/storage/logs/cron.log 2>&1
+ *   10 6 * * *  php /var/www/caretaker-go/cron.php >> /var/www/caretaker-go/storage/logs/cron.log 2>&1
  * or over HTTP:  curl -s "https://yourdomain/cron.php?token=YOUR_CRON_TOKEN"
  *
  *  • 1st of the month: Premium billing run (let houses × price per account)

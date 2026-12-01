@@ -1,6 +1,6 @@
 <?php
 /**
- * Nyatta Ploti installer (command line):
+ * Caretaker Go installer (command line):
  *   php database/install.php                 create tables + Azania owner + demo accounts
  *   php database/install.php --fresh         drop the database first (DELETES EVERYTHING)
  *   php database/install.php --no-demo --admin-email=you@x.co.ke --admin-pass='Secret123!'
@@ -20,8 +20,8 @@ $sql = preg_replace('/^\s*--.*$/m', '', file_get_contents(__DIR__ . '/schema.sql
 foreach (preg_split('/;\s*\n/', $sql) as $stmt) { if (trim($stmt) === '') continue; $pdo->exec($stmt); $n++; }
 echo "• schema: $n statements\n";
 foreach (AZ_DEFAULTS as $k => [$v, $label, $grp]) q("INSERT INTO az_settings (skey, svalue, label, grp, updated_at) VALUES (?, ?, ?, ?, NOW())", [$k, $v, $label, $grp]);
-$email = strtolower($opt('admin-email', 'owner@nyattaploti.co.ke')); $pass = $opt('admin-pass', 'Azania@2026');
+$email = strtolower($opt('admin-email', 'owner@caretakergo.co.ke')); $pass = $opt('admin-pass', 'Azania@2026');
 insert('az_admins', ['name' => $opt('admin-name', 'Azania Owner'), 'email' => $email, 'password_hash' => password_hash($pass, PASSWORD_DEFAULT), 'role' => 'owner']);
 echo "• Azania owner: $email / $pass  (sign in at /azania/)\n";
 if (!in_array('--no-demo', $args, true)) require __DIR__ . '/demo_seed.php';
-echo "✔ Nyatta Ploti database ready.\n";
+echo "✔ Caretaker Go database ready.\n";

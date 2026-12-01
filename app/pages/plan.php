@@ -6,16 +6,16 @@ $unpaid = array_values(array_filter($invoices, fn($i) => $i['status'] === 'unpai
 $trialAvailable = !$prem && !$acc['trial_ends_at'] && !$acc['premium_since'] && (int)az_setting('trial_days') > 0;
 $title = 'Plan & billing'; $subtitle = 'Free forever, or ' . money(az_price()) . ' per let house each month for everything';
 ?>
-<?php if (!empty($_GET['welcome']) || !empty($_GET['paid'])): ?><div class="pl-banner bg-emerald-50 border border-emerald-300 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200 mb-5"><i class="fa-solid fa-crown text-[#C9A227]"></i><span class="flex-1"><b><?= !empty($_GET['paid']) ? 'Payment received — thank you!' : 'Welcome to Premium!' ?></b> Every feature is switched on.</span></div><?php endif; ?>
+<?php if (!empty($_GET['welcome']) || !empty($_GET['paid'])): ?><div class="pl-banner bg-emerald-50 border border-emerald-300 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200 mb-5"><i class="fa-solid fa-crown text-accent2"></i><span class="flex-1"><b><?= !empty($_GET['paid']) ? 'Payment received — thank you!' : 'Welcome to Premium!' ?></b> Every feature is switched on.</span></div><?php endif; ?>
 <div class="grid grid-cols-1 xl:grid-cols-[1fr_380px] gap-6 items-start">
   <div class="space-y-6">
     <section class="ny-panel overflow-hidden">
       <div class="<?= $prem ? 'pl-sheet-hero' : 'bg-surface2/60' ?> p-6">
         <p class="text-xs font-extrabold uppercase tracking-[.2em] <?= $prem ? 'text-white/80' : 'text-muted' ?>">Your plan</p>
-        <p class="font-display text-3xl font-extrabold mt-1 flex items-center gap-2"><?php if ($prem): ?><i class="fa-solid fa-crown text-[#F5C542]"></i><?php endif; ?><?= e(plan_label($acc)) ?></p>
+        <p class="font-display text-3xl font-extrabold mt-1 flex items-center gap-2"><?php if ($prem): ?><i class="fa-solid fa-crown text-accent2"></i><?php endif; ?><?= e(plan_label($acc)) ?></p>
         <p class="text-sm mt-1 <?= $prem ? 'text-white/85' : 'text-muted' ?>"><?php
           if ($acc['plan_status'] === 'trial') echo 'Trial ends ' . fdatetime($acc['trial_ends_at']) . '. Go Premium before then to keep everything on.';
-          elseif ($acc['plan_status'] === 'comped') echo 'Gifted by Nyatta Ploti' . ($acc['comped_until'] ? ' until ' . fdate($acc['comped_until']) : '') . '.';
+          elseif ($acc['plan_status'] === 'comped') echo 'Gifted by Caretaker Go' . ($acc['comped_until'] ? ' until ' . fdate($acc['comped_until']) : '') . '.';
           elseif ($prem) echo 'Billed monthly at ' . money(az_price()) . ' per let house · Premium since ' . fdate($acc['premium_since']);
           else echo 'Everything you need to register, bill and collect — for free.'; ?></p>
       </div>
@@ -57,9 +57,9 @@ $title = 'Plan & billing'; $subtitle = 'Free forever, or ' . money(az_price()) .
   </div>
 
   <aside class="ny-panel overflow-hidden xl:sticky xl:top-24">
-    <table class="w-full text-sm"><thead><tr class="border-b border-line"><th class="text-left p-3">What you get</th><th class="p-3 w-16">Free</th><th class="p-3 w-20 bg-[#FFF8E1] dark:bg-[#2b2408] text-[#7A5A00] dark:text-[#F5C542]"><i class="fa-solid fa-crown"></i></th></tr></thead><tbody>
-      <?php foreach (FREE_FEATURES as $f): ?><tr class="border-b border-line/60"><td class="p-2.5 pl-3"><?= e($f) ?></td><td class="text-center text-emerald-600"><i class="fa-solid fa-check"></i></td><td class="text-center text-emerald-600 bg-[#FFF8E1]/50 dark:bg-[#2b2408]/40"><i class="fa-solid fa-check"></i></td></tr><?php endforeach; ?>
-      <?php foreach (FEATURES as [$f]): ?><tr class="border-b border-line/60"><td class="p-2.5 pl-3"><?= e($f) ?></td><td class="text-center text-muted">—</td><td class="text-center text-emerald-600 bg-[#FFF8E1]/50 dark:bg-[#2b2408]/40"><i class="fa-solid fa-check"></i></td></tr><?php endforeach; ?>
+    <table class="w-full text-sm"><thead><tr class="border-b border-line"><th class="text-left p-3">What you get</th><th class="p-3 w-16">Free</th><th class="p-3 w-20 bg-[#FFF1E6] dark:bg-[#2E1704] text-[#B84F00] dark:text-accent2"><i class="fa-solid fa-crown"></i></th></tr></thead><tbody>
+      <?php foreach (FREE_FEATURES as $f): ?><tr class="border-b border-line/60"><td class="p-2.5 pl-3"><?= e($f) ?></td><td class="text-center text-emerald-600"><i class="fa-solid fa-check"></i></td><td class="text-center text-emerald-600 bg-[#FFF1E6]/50 dark:bg-[#2E1704]/40"><i class="fa-solid fa-check"></i></td></tr><?php endforeach; ?>
+      <?php foreach (FEATURES as [$f]): ?><tr class="border-b border-line/60"><td class="p-2.5 pl-3"><?= e($f) ?></td><td class="text-center text-muted">—</td><td class="text-center text-emerald-600 bg-[#FFF1E6]/50 dark:bg-[#2E1704]/40"><i class="fa-solid fa-check"></i></td></tr><?php endforeach; ?>
     </tbody></table>
     <?php if ($prem && $acc['plan_status'] !== 'trial'): ?><div class="p-4"><button class="text-xs text-muted underline" data-action="<?= e(url('app/api.php', ['r' => 'plan-downgrade'])) ?>" data-confirm="Switch to Free? Premium features stop working but nothing is deleted.">Switch back to Free</button></div><?php endif; ?>
   </aside>

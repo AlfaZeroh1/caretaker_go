@@ -21,7 +21,7 @@ function ui_kv_options(array $map, $selected = null, ?string $placeholder = null
     return $h;
 }
 function ui_empty(string $icon, string $title, string $text = '', string $cta = ''): string {
-    return '<div class="py-12 text-center"><div class="relative mx-auto h-16 w-16"><span class="ny-shield-mark absolute inset-y-0 -left-5 w-6 opacity-25"></span><span class="ny-shield-mark absolute inset-y-0 -right-5 w-6 opacity-25"></span><span class="grid h-16 w-16 place-items-center rounded-lg bg-[#111] text-white text-xl shadow-[inset_0_-4px_0_#C8102E]"><i class="fa-solid ' . e($icon) . '"></i></span></div><p class="mt-4 font-display text-lg font-extrabold">' . e($title) . '</p>'
+    return '<div class="py-12 text-center"><div class="relative mx-auto h-16 w-16"><span class="absolute -inset-3 rounded-full border border-dashed border-accent/30"></span><span class="absolute -right-2 top-1/2 -translate-y-1/2 h-3 w-3 rounded-full bg-accent2 shadow-[0_0_10px_rgb(255_118_6/.7)]"></span><span class="relative grid h-16 w-16 place-items-center rounded-full bg-black text-accent text-xl ring-2 ring-accent/40 shadow-[0_10px_28px_-12px_rgb(13_152_255/.9)]"><i class="fa-solid ' . e($icon) . '"></i></span></div><p class="mt-4 font-display text-lg font-extrabold">' . e($title) . '</p>'
         . ($text ? '<p class="text-sm text-muted max-w-md mx-auto mt-0.5">' . e($text) . '</p>' : '') . ($cta ? '<div class="mt-4">' . $cta . '</div>' : '') . '</div>';
 }
 function ui_tabs(array $tabs, string $active, string $param = 'tab', array $keep = []): string {
@@ -93,13 +93,13 @@ function premium_wall(string $feature, string $inner, string $cta = ''): string 
     if (feature($feature)) return $inner;
     $f = FEATURES[$feature];
     return '<div class="pl-wall"><div class="pl-wall-blur" aria-hidden="true">' . $inner . '</div><div class="pl-wall-card"><div class="ny-panel max-w-md w-full p-6 text-center shadow-lift">'
-        . '<span class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#FFF4CF] text-[#7A5A00] text-lg"><i class="fa-solid ' . e($f[1]) . '"></i></span>'
+        . '<span class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#FFF1E6] text-[#B84F00] text-lg"><i class="fa-solid ' . e($f[1]) . '"></i></span>'
         . '<p class="mt-3">' . pl_badge() . '</p><h3 class="font-display text-xl font-extrabold mt-2">' . e($f[0]) . '</h3><p class="text-sm text-muted mt-1">' . e($f[2]) . '</p>'
         . '<button type="button" class="ny-btn-accent mt-4" data-modal-open="#m-upgrade"><i class="fa-solid fa-crown"></i>See Premium</button>' . $cta . '</div></div></div>';
 }
 function premium_note(string $feature, string $text): string {
     if (feature($feature)) return '';
-    return '<div class="pl-banner bg-[#FFF8E1] text-[#5c4300] border border-[#F5C542] dark:bg-[#2b2408] dark:text-[#F5C542] mb-4"><i class="fa-solid fa-crown"></i><span class="flex-1">' . $text . '</span><button type="button" class="font-bold underline underline-offset-2" data-modal-open="#m-upgrade">Go Premium</button></div>';
+    return '<div class="pl-banner bg-[#FFF1E6] text-[#9A4200] border border-[#FF7606] dark:bg-[#2E1704] dark:text-accent2 mb-4"><i class="fa-solid fa-crown"></i><span class="flex-1">' . $text . '</span><button type="button" class="font-bold underline underline-offset-2" data-modal-open="#m-upgrade">Go Premium</button></div>';
 }
 function ui_modal(string $id, string $title, string $body, string $action = '', string $submit = 'Save', string $size = 'max-w-2xl', string $icon = 'fa-pen'): string {
     $form = $action ? '<form data-ajax="' . e($action) . '" class="contents" enctype="multipart/form-data">' : '<div class="contents">';

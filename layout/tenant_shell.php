@@ -27,7 +27,7 @@ $tabs = ['home', 'bills', 'receipts', 'requests', 'profile'];
 <?= ui_modal('m-pay', 'Pay with M-Pesa', '<input type="hidden" name="invoice_id" id="pay-inv"><div class="rounded-lg bg-surface2/70 p-3 text-sm"><span class="text-muted">Bill</span> <b id="pay-no"></b></div>' . ui_field('Amount (KSh)', ui_input('amount', '', 'number', 'id="pay-amt" min="1" step="1" required')) . ui_field('M-Pesa number', ui_input('phone', $t['phone'], 'tel', 'required')) . ($acc['mpesa_live'] ? '<p class="text-xs text-muted">You\'ll get a prompt on your phone. Enter your M-Pesa PIN to finish.</p>' : '<p class="text-xs rounded-md bg-amber-50 text-amber-900 p-2.5"><i class="fa-solid fa-flask"></i> Test mode — the payment completes instantly and no money moves.</p>'), url('t/api.php', ['r' => 'pay']), 'Send M-Pesa prompt', 'max-w-md', 'fa-mobile-screen-button') ?>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.8/sweetalert2.all.min.js"></script>
-<script src="<?= asset('js/ploti.js') ?>"></script>
+<script src="<?= asset('js/caretaker.js') ?>"></script>
 <script>
 $(document).on('click','[data-pay-bill]',function(){const d=$(this).data();$('#pay-inv').val(d.payBill);$('#pay-no').text(d.no);$('#pay-amt').val(Math.ceil(d.amt)).attr('max',Math.ceil(d.amt));NY.openModal('#m-pay')});
 if('serviceWorker' in navigator){navigator.serviceWorker.register(<?= json_encode(url('t/sw.js')) ?>).catch(()=>{})}

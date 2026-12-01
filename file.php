@@ -12,7 +12,7 @@ $ok = (bool)val("SELECT 1 FROM acc_accounts WHERE id = ? AND logo_path = ?", [$a
    || ((tenant_me()['account_id'] ?? 0) == $aid)
    || (bool)az_me();
 // Sessions are separate per area, so also accept the other area cookies if present.
-if (!$ok) foreach (['ploti_app' => 'user_id', 'ploti_tenant' => 'tenant_id', 'ploti_azania' => 'az_id'] as $sn => $key) {
+if (!$ok) foreach (['ctgo_app' => 'user_id', 'ctgo_tenant' => 'tenant_id', 'ctgo_azania' => 'az_id'] as $sn => $key) {
     if ($sn === session_name() || empty($_COOKIE[$sn])) continue;
     session_write_close(); session_name($sn); session_id((string)$_COOKIE[$sn]); session_start();
     if ($key === 'az_id' && !empty($_SESSION['az_id'])) $ok = true;

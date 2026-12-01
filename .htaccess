@@ -1,4 +1,4 @@
-# Nyatta Ploti — Apache (works in a sub-folder too). Nothing here is needed for routing;
+# Caretaker Go — Apache (works in a sub-folder too). Nothing here is needed for routing;
 # it only blocks private folders and sets safe defaults, so moving to Nginx/Caddy later is easy.
 Options -Indexes
 DirectoryIndex index.php

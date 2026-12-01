@@ -17,8 +17,8 @@ ob_start(); ?>
   <?= csrf_field() ?>
   <label class="block"><span class="ny-label">Email</span><input name="email" type="email" class="ny-input" value="<?= e($email) ?>" required autofocus autocomplete="email"></label>
   <label class="block"><span class="ny-label flex">Password <a href="<?= e(url('forgot.php')) ?>" class="ml-auto font-normal text-muted underline">Forgot?</a></span><input name="password" type="password" class="ny-input" required autocomplete="current-password"></label>
-  <button class="ny-btn w-full bg-[#C8102E] text-white !py-3">Sign in</button>
-  <p class="text-sm text-center text-muted">New to Nyatta Ploti? <a href="<?= e(url('signup.php')) ?>" class="font-bold text-ink underline">Create a free account</a></p>
+  <button class="ny-btn w-full bg-accent text-white !py-3">Sign in</button>
+  <p class="text-sm text-center text-muted">New to Caretaker Go? <a href="<?= e(url('signup.php')) ?>" class="font-bold text-ink underline">Create a free account</a></p>
   <p class="text-xs text-center text-muted pt-2 border-t border-line">Are you a tenant? Use the link your landlord shared, or <a class="underline" href="<?= e(url('t/')) ?>">open the tenant portal</a>.</p>
 </form>
 <?php auth_page('Welcome back', ob_get_clean());
