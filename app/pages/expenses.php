@@ -1,0 +1,25 @@
+<?php
+$from = input_date('from', date('Y-01-01')); $to = input_date('to', date('Y-m-d'));
+$rows = all("SELECT e.*, u.unit_no FROM ops_expenses e LEFT JOIN ppt_units u ON u.id = e.unit_id WHERE e.account_id = ? AND e.spent_on BETWEEN ? AND ? ORDER BY e.spent_on DESC", [$acc['id'], $from, $to]);
+$byCat = []; foreach ($rows as $r) $byCat[$r['category']] = ($byCat[$r['category']] ?? 0) + $r['amount']; arsort($byCat);
+$income = (float)val("SELECT COALESCE(SUM(amount),0) FROM bil_payments WHERE account_id = ? AND status <> 'reversed' AND DATE(paid_at) BETWEEN ? AND ?", [$acc['id'], $from, $to]);
+$spent = array_sum(array_column($rows, 'amount'));
+$title = 'Expenses'; $subtitle = 'What the building costs, and what it really earns';
+$actions = feature('expenses') ? '<button class="ny-btn-accent" data-modal-open="#m-exp"><i class="fa-solid fa-plus"></i>Record expense</button>' : premium_button('expenses', 'Record expense', 'fa-plus', '', 'ny-btn-accent');
+$body = function ($rows, $byCat, $income, $spent) {
+    $h = '<div class="grid grid-cols-3 gap-3 mb-5">' . ui_stat('fa-hand-holding-dollar', 'Money in', money($income, true, true), 'green') . ui_stat('fa-receipt', 'Spent', money($spent, true, true), 'red') . ui_stat('fa-scale-balanced', 'What it earned', money($income - $spent, true, true), 'accent') . '</div>';
+    $h .= '<div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-5"><div class="ny-panel overflow-hidden"><table class="ny-table"><thead><tr><th>Date</th><th>Category</th><th>What</th><th>Paid to</th><th class="num">Amount</th></tr></thead><tbody>';
+    foreach ($rows as $r) $h .= '<tr><td class="text-xs">' . fdate($r['spent_on']) . '</td><td class="text-sm font-semibold">' . e($r['category']) . '</td><td class="text-sm">' . e($r['description'] ?? '') . (!empty($r['unit_no']) ? ' · ' . e($r['unit_no']) : '') . (!empty($r['receipt_path']) ? ' <a class="text-accent" target="_blank" href="' . e(file_url($r['receipt_path'])) . '"><i class="fa-solid fa-paperclip"></i></a>' : '') . '</td><td class="text-sm">' . e($r['paid_to'] ?? '') . '</td><td class="num font-bold">' . money($r['amount'], false) . '</td></tr>';
+    $h .= '</tbody></table>' . ($rows ? '' : ui_empty('fa-receipt', 'No expenses in this period')) . '</div><div class="ny-panel p-5"><h3 class="ny-section-title mb-3"><i class="fa-solid fa-chart-pie"></i>By category</h3>';
+    foreach ($byCat as $c => $v) $h .= '<div class="mb-2.5"><div class="flex justify-between text-sm"><span>' . e($c) . '</span><b>' . money($v, false, true) . '</b></div><div class="ny-kpi-bar mt-1"><span style="width:' . ($spent ? round($v / $spent * 100) : 0) . '%"></span></div></div>';
+    return $h . ($byCat ? '' : '<p class="text-sm text-muted">Nothing yet.</p>') . '</div></div>';
+};
+?>
+<form method="get" class="flex flex-wrap items-end gap-2 mb-4"><input type="hidden" name="r" value="expenses"><div><span class="ny-label">From</span><input type="date" name="from" value="<?= e($from) ?>" class="ny-input"></div><div><span class="ny-label">To</span><input type="date" name="to" value="<?= e($to) ?>" class="ny-input"></div><button class="ny-btn-dark !py-2.5">Show</button></form>
+<?php
+if (feature('expenses')) echo $body($rows, $byCat, $income, $spent);
+else echo premium_wall('expenses', $body([['spent_on' => date('Y-m-d', strtotime('-3 days')), 'category' => 'Repairs', 'description' => 'Replaced kitchen tap', 'paid_to' => 'Juma plumber', 'amount' => 3500], ['spent_on' => date('Y-m-d', strtotime('-9 days')), 'category' => 'Caretaker salary', 'description' => 'Monthly pay', 'paid_to' => 'Caretaker', 'amount' => 15000], ['spent_on' => date('Y-m-d', strtotime('-12 days')), 'category' => 'Water (county)', 'description' => 'Bulk water bill', 'paid_to' => 'Water company', 'amount' => 8200]],
+    ['Caretaker salary' => 15000, 'Water (county)' => 8200, 'Repairs' => 3500], $income, 26700));
+if (feature('expenses')) echo ui_modal('m-exp', 'Record expense', '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' . ui_field('Category *', '<input name="category" class="ny-input" list="cats" required><datalist id="cats"><option>Repairs</option><option>Caretaker salary</option><option>Water (county)</option><option>Electricity (common areas)</option><option>Security</option><option>Garbage collection</option><option>Land rates</option><option>Cleaning</option></datalist>')
+    . ui_field('Amount *', ui_input('amount', '', 'number', 'step="any" required')) . ui_field('Date *', ui_input('spent_on', date('Y-m-d'), 'date')) . ui_field('Paid to', ui_input('paid_to'))
+    . ui_field('House (optional)', ui_select('unit_id', ui_options(all("SELECT id, unit_no FROM ppt_units WHERE account_id = ? ORDER BY floor_no, unit_no", [$acc['id']]), 'id', 'unit_no', null, 'Whole building'))) . ui_field('What for', ui_input('description')) . ui_field('Receipt photo', '<input type="file" name="receipt" accept="image/*,application/pdf" class="ny-input !py-2">', 'sm:col-span-2') . '</div>', url('app/api.php', ['r' => 'expense-save']), 'Save expense', 'max-w-2xl', 'fa-receipt');

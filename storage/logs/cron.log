@@ -1,0 +1,20 @@
+2026-11-25 08:10:01  Plan check: 0 past due, 0 lapsed
+2026-11-25 08:10:01  MAMA42: 18 late fees
+2026-11-25 08:10:01  BARA31: 2 late fees
+2026-11-25 08:10:01  done
+2026-11-26 08:10:01  Plan check: 0 past due, 0 lapsed
+2026-11-26 08:10:01  done
+2026-11-27 08:10:02  Plan check: 0 past due, 0 lapsed
+2026-11-27 08:10:02  done
+2026-11-28 08:10:01  Plan check: 0 past due, 0 lapsed
+2026-11-28 08:10:01  done
+2026-11-29 08:10:01  Plan check: 0 past due, 0 lapsed
+2026-11-29 08:10:01  done
+2026-11-30 08:10:01  Plan check: 1 past due, 0 lapsed
+2026-11-30 08:10:01  done
+sh: 1: /usr/sbin/sendmail: not found
+2026-12-01 08:10:01  Premium billing: 1 invoices, 0 skipped
+2026-12-01 08:10:01  Plan check: 0 past due, 0 lapsed
+sh: 1: /usr/sbin/sendmail: not found
+2026-12-01 08:10:02  MAMA42: billed 21 tenants
+2026-12-01 08:10:02  done

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax slice">
+  <g fill="#111111">
+    <path d="M0 128c120-10 260-14 420-8s320 10 470 2 240-8 310-6v24H0z"/>
+    <!-- acacias -->
+    <g transform="translate(150 40)"><path d="M28 90V48l-12-14M28 56l10-16M28 48V34" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-10 30c8-12 30-18 44-16 10-4 30-2 38 4 6 2 10 6 10 10-16 8-80 10-92 2z"/></g>
+    <g transform="translate(720 18) scale(1.35)"><path d="M28 90V48l-12-14M28 56l10-16M28 48V34" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-10 30c8-12 30-18 44-16 10-4 30-2 38 4 6 2 10 6 10 10-16 8-80 10-92 2z"/><path d="M4 18c6-8 20-12 30-10 8-2 18 0 24 4-12 6-44 8-54 6z"/></g>
+    <g transform="translate(1040 62) scale(.7)"><path d="M28 90V48l-12-14M28 56l10-16M28 48V34" stroke="#111" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-10 30c8-12 30-18 44-16 10-4 30-2 38 4 6 2 10 6 10 10-16 8-80 10-92 2z"/></g>
+    <!-- manyattas -->
+    <path d="M330 126c0-22 14-36 36-37 24-1 38 14 40 37z"/><path d="M400 126c0-16 10-26 26-27 18 0 28 10 30 27z"/>
+    <path d="M880 125c0-18 12-30 30-31 20 0 32 12 34 31z"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<?php
+$rows = all("SELECT * FROM az_admins ORDER BY is_active DESC, FIELD(role,'owner','finance','support'), name");
+$subtitle = 'People who can open Azania';
+$actions = '<button class="ny-btn-accent" data-crud-new="#m-admin" data-title="Add to the Azania team"><i class="fa-solid fa-user-plus"></i>Add person</button>';
+$roles = ['owner' => 'Owner — everything', 'finance' => 'Finance — billing, payments + support', 'support' => 'Support — accounts, tickets, announcements'];
+?>
+<div class="ny-panel overflow-hidden"><table class="ny-table"><thead><tr><th>Name</th><th>Role</th><th>Last sign-in</th><th>Status</th><th></th></tr></thead><tbody>
+<?php foreach ($rows as $r): ?><tr><td><b class="text-sm"><?= e($r['name']) ?></b><span class="block text-xs text-muted"><?= e($r['email']) ?></span></td><td class="text-sm"><?= ucfirst($r['role']) ?></td><td class="text-xs"><?= $r['last_login_at'] ? time_ago($r['last_login_at']) : 'Never' ?></td><td><?= $r['is_active'] ? pill('active') : pill('disabled') ?></td>
+  <td class="text-right"><?php if ((int)$r['id'] !== (int)$az['id']): ?><button class="ny-icon-btn" title="Edit" data-crud-edit="#m-admin" data-title="Edit <?= e($r['name']) ?>" data-row='<?= e(json_encode(['id' => $r['id'], 'name' => $r['name'], 'email' => $r['email'], 'role' => $r['role'], 'is_active' => $r['is_active']])) ?>'><i class="fa-solid fa-pen"></i></button><?php else: ?><span class="text-xs text-muted">You</span><?php endif; ?></td></tr><?php endforeach; ?>
+</tbody></table></div>
+<?= ui_modal('m-admin', 'Azania team', '<input type="hidden" name="id">' . ui_field('Name *', ui_input('name', '', 'text', 'required')) . ui_field('Email *', ui_input('email', '', 'email', 'required')) . ui_field('Role', ui_select('role', ui_kv_options($roles, 'support'))) . ui_field('Password <span class="font-normal text-muted">(required for new people; blank keeps the current one)</span>', ui_input('password', '', 'password', 'minlength="8" autocomplete="new-password"')) . '<label class="flex items-center gap-2 text-sm"><input type="hidden" name="is_active" value="0"><input type="checkbox" name="is_active" value="1" checked> Can sign in</label>', url('azania/api.php', ['r' => 'admin-save']), 'Save', 'max-w-md', 'fa-user-shield') ?>
